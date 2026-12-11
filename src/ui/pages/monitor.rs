@@ -6,7 +6,7 @@
 //! `list_height(ui, 0.24, 3, 54.0)` used to compute against a 900px window, and
 //! the columns are the same two-up split.
 
-use gpui_kit::component::input::{Input, Textarea};
+use gpui_kit::component::input::Textarea;
 use gpui_kit::*;
 
 use crate::ui::app::{FileDialogKind, InputSlot, ManualImportStatus, SeexUi};
@@ -167,11 +167,7 @@ impl SeexUi {
                             "BOM export path:",
                             "BOM 导出路径:",
                         )))
-                        .child(
-                            div()
-                                .flex_1()
-                                .child(Input::new(&path_input).text_size(px(20.0)).h(px(38.0))),
-                        ),
+                        .child(div().flex_1().child(components::form_input(&path_input))),
                 )
                 .child(
                     div()

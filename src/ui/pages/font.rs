@@ -135,7 +135,7 @@ impl SeexUi {
                     .w_full()
                     .gap(px(12.0))
                     .child(components::fixed_label(locale::t("Search:", "搜索:")))
-                    .child(div().flex_1().child(Input::new(&search).h(px(30.0)))),
+                    .child(div().flex_1().child(Input::new(&search))),
             );
 
         if let Some(slot) = self.font_picker {

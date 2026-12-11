@@ -562,11 +562,7 @@ impl SeexUi {
                 .items_center()
                 .gap(px(12.0))
                 .child(components::fixed_label(label))
-                .child(
-                    div()
-                        .flex_1()
-                        .child(Input::new(&input).text_size(px(20.0)).h(px(38.0))),
-                );
+                .child(div().flex_1().child(components::form_input(&input)));
             // One Browse for the symbols: an existing library to merge into, or
             // the folder a new library is created in.
             let dialog = match field {
@@ -695,11 +691,7 @@ impl SeexUi {
                         "Cadence folder:",
                         "Cadence 目录:",
                     )))
-                    .child(
-                        div()
-                            .flex_1()
-                            .child(Input::new(&root_input).text_size(px(20.0)).h(px(38.0))),
-                    )
+                    .child(div().flex_1().child(components::form_input(&root_input)))
                     .child(components::button(
                         "cadence-rebind",
                         locale::t("Browse", "浏览"),
@@ -723,7 +715,7 @@ impl SeexUi {
                     .child(
                         div()
                             .w(px(320.0))
-                            .child(Input::new(&product_input).text_size(px(20.0)).h(px(38.0))),
+                            .child(components::form_input(&product_input)),
                     )
                     .child(
                         div()
@@ -731,11 +723,7 @@ impl SeexUi {
                             .text_color(theme::muted())
                             .child(locale::t("Parallel jobs:", "并行任务数:")),
                     )
-                    .child(
-                        div()
-                            .w(px(80.0))
-                            .child(Input::new(&parallel_input).h(px(30.0))),
-                    ),
+                    .child(div().w(px(80.0)).child(Input::new(&parallel_input))),
             );
         if let Some(error) = bind_error {
             body = body.child(error);
@@ -1104,11 +1092,7 @@ impl SeexUi {
                             "Export directory:",
                             "导出目录:",
                         )))
-                        .child(
-                            div()
-                                .flex_1()
-                                .child(Input::new(&path_input).text_size(px(20.0)).h(px(38.0))),
-                        )
+                        .child(div().flex_1().child(components::form_input(&path_input)))
                         .child(components::button(
                             "browse-export-dir",
                             locale::t("Browse", "浏览"),
@@ -1133,7 +1117,7 @@ impl SeexUi {
                         .child(
                             div()
                                 .w(px(320.0))
-                                .child(Input::new(&library_input).text_size(px(20.0)).h(px(38.0))),
+                                .child(components::form_input(&library_input)),
                         )
                         .child(
                             div()
@@ -1141,11 +1125,7 @@ impl SeexUi {
                                 .text_color(theme::muted())
                                 .child(locale::t("Parallel jobs:", "并行任务数:")),
                         )
-                        .child(
-                            div()
-                                .w(px(80.0))
-                                .child(Input::new(&parallel_input).h(px(30.0))),
-                        ),
+                        .child(div().w(px(80.0)).child(Input::new(&parallel_input))),
                 )
                 .child(toggles_row);
         }

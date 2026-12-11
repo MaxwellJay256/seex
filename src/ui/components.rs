@@ -12,9 +12,10 @@ use gpui_kit::*;
 use gpui_kit::base::{ColorSwatch, Selectable};
 use gpui_kit::component::Colorize as _;
 use gpui_kit::component::color_picker::ColorPickerState;
-use gpui_kit::component::input::InputState;
+use gpui_kit::component::input::{Input, InputState};
 use gpui_kit::component::popover::Popover;
 use gpui_kit::component::slider::{Slider, SliderState};
+use gpui_kit::component::{Sizable as _, Size};
 
 use crate::ui::theme;
 
@@ -573,6 +574,18 @@ pub fn progress_bar(value: f32, message: impl Into<SharedString>) -> impl IntoEl
         )
 }
 
+/// A single-line field for a path or name, at the size the forms use.
+///
+/// `Input` has inherent `h()` / `h_full()` methods for multi-line fields, and
+/// they shadow [`Styled::h()`]: on a single-line field the height they set is
+/// never applied. Size the field through the kit's [`Size`] instead, which is
+/// what `input_h` reads. `Large` gives 44px, enough for the 20px face, the
+/// padding and the IME underline; the kit's `Medium` is 32px and the 20px face
+/// then clips at the bottom.
+pub fn form_input(state: &Entity<InputState>) -> Input {
+    Input::new(state).with_size(Size::Large).text_size(px(20.0))
+}
+
 /// `color_setting`: the 180px label column, the round swatch that opens the
 /// colour picker, and the `#RRGGBB` box that keeps the swatch in step with what
 /// is typed.
@@ -619,7 +632,7 @@ pub fn color_setting(
         .child(
             div()
                 .w(px(100.0))
-                .child(gpui_kit::component::input::Input::new(input).h(px(28.0))),
+                .child(gpui_kit::component::input::Input::new(input)),
         )
 }
 

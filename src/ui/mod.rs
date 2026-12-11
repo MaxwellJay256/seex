@@ -7,6 +7,8 @@
 
 pub mod app;
 pub mod components;
+#[cfg(test)]
+mod dpi_tests;
 pub mod fonts;
 pub mod locale;
 pub mod pages;
